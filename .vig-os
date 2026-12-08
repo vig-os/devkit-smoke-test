@@ -7,7 +7,7 @@
 
 # Scaffold/image version pin (managed by release automation). Readers also
 # accept the legacy DEVCONTAINER_VERSION key for un-migrated consumers (#781).
-DEVKIT_VERSION=1.20.0
+DEVKIT_VERSION=2.0.0-rc1
 
 # Delivery mode: devcontainer | direnv | both | bare. Ships empty (= unset:
 # resolved and written back on scaffold) so an aborted upgrade can never
@@ -172,6 +172,18 @@ DEVKIT_COMMIT_APP_ENVIRONMENT=commit-app
 # scaffold SHAPE only, not the flake — an unknown name aborts the scaffold
 # loudly (#1284).
 DEVKIT_FEATURES_DISABLED=
+
+# Default-off scaffold feature groups this repo opts IN to — a comma-separated,
+# whitespace-tolerant subset of: harness. Empty (default) => no default-off
+# group is scaffolded. Same rules as DEVKIT_FEATURES_DISABLED: an enabled group
+# is scaffolded and stays across `--force` upgrades; clearing the key prunes it
+# again on the next `--force`. Each group name has exactly one meaningful key,
+# so a default-on group named here, a default-off group named in
+# DEVKIT_FEATURES_DISABLED, or an unknown name aborts the scaffold loudly.
+# `harness` scaffolds justfile.harness, the harness-context.yml workflow and
+# write-once seeds: AGENTS.md, CLAUDE.md, docs/NOW.md and the docs/process/
+# and docs/tracking/ config (#2122, #2124).
+DEVKIT_FEATURES_ENABLED=
 
 # License the scaffold ships: apache-2.0 (default) | proprietary | none. Empty
 # (= unset) resolves to `apache-2.0` — the shipped Apache-2.0 template, adding
